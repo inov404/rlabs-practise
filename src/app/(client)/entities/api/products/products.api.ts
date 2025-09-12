@@ -1,0 +1,32 @@
+import { IProduct } from '../../models';
+
+const FAKESTORE_API_BASE_URL = 'https://fakestoreapi.com';
+
+export class ProductsApi {
+  private static async fetchFromApi<T>(endpoint: string): Promise<T> {
+    try {
+      const response = await fetch(`${FAKESTORE_API_BASE_URL}${endpoint}`, {
+        next: { revalidate: 10 },
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      
+      return data;
+    } catch (error) {
+      console.error('API Error:', error);
+      throw error;
+    }
+  }
+
+  static async getAllProducts(): Promise<IProduct[]> {
+    return this.fetchFromApi<IProduct[]>('/products');
+  }
+
+  static async getProductById(id: number): Promise<IProduct> {
+    return this.fetchFromApi<IProduct>(`/products/${id}`);
+  }
+}
