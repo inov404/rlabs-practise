@@ -1,14 +1,12 @@
+import { envClient } from '@/config/env/env.client';
 import { IProduct } from '../../models';
-
-const FAKESTORE_API_BASE_URL = 'https://fakestoreapi.com';
 
 export class ProductsApi {
   private static async fetchFromApi<T>(endpoint: string): Promise<T> {
     try {
-      const response = await fetch(`${FAKESTORE_API_BASE_URL}${endpoint}`, {
+      const response = await fetch(`${envClient.NEXT_PUBLIC_STORE_API_URL}${endpoint}`, {
         next: { revalidate: 10 },
       });
-
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }

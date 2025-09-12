@@ -21,7 +21,7 @@ const Page: FC<Readonly<IProps>> = async (props) => {
   const { id } = await props.params
 
   const product = await productService().getProductById(id)
-
+  console.log(product)
   if (!product) {
     return notFound()
   }

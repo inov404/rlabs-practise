@@ -2,9 +2,13 @@
 
 import { FC } from "react";
 import { ProductDetails } from "../../shared/ui/product-details";
-import { IProductModuleProps } from "./product.interface";
+import { IProduct } from "../../entities/models";
 
-const ProductModule: FC<Readonly<IProductModuleProps>> = (props) => {
+interface IProps {
+    product: IProduct;
+}
+
+const ProductModule: FC<Readonly<IProps>> = (props) => {
   const { product } = props;
 
   return (

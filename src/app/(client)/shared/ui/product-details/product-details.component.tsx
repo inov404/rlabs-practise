@@ -21,7 +21,6 @@ interface IProductDetailsProps {
 
 const ProductDetails: FC<Readonly<IProductDetailsProps>> = (props) => {
   const { product } = props;
-  const router = useRouter();
 
   const renderStars = (rating: number) => {
     const stars = [];
@@ -180,7 +179,7 @@ const ProductDetails: FC<Readonly<IProductDetailsProps>> = (props) => {
                   color="primary" 
                   size="lg"
                   className="flex-1"
-                  onClick={() => {
+                  onPress={() => {
                     // Handle add to cart logic here
                   }}
                 >
@@ -191,7 +190,7 @@ const ProductDetails: FC<Readonly<IProductDetailsProps>> = (props) => {
                   variant="bordered"
                   size="lg"
                   className="flex-1"
-                  onClick={() => {
+                  onPress={() => {
                     // Handle buy now logic here
                   }}
                 >
@@ -205,7 +204,7 @@ const ProductDetails: FC<Readonly<IProductDetailsProps>> = (props) => {
                   variant="light"
                   size="sm"
                   className="flex-1"
-                  onClick={() => {}}
+                  onPress={() => {}}
                 >
                   Add to Wishlist
                 </Button>
@@ -214,7 +213,7 @@ const ProductDetails: FC<Readonly<IProductDetailsProps>> = (props) => {
                   variant="light"
                   size="sm"
                   className="flex-1"
-                  onClick={() => {}}
+                  onPress={() => {}}
                 >
                   Share
                 </Button>

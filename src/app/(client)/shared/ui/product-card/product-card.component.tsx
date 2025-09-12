@@ -5,6 +5,7 @@ import { Link, useRouter } from "../../../../../pkg/libraries/locale/navigation"
 import { Card, CardBody, CardFooter, Image, Button, Chip, Divider } from "@heroui/react";
 import { IProduct } from "../../../entities/models";
 import { useCartStore } from "../../../shared/store";
+import { useTranslations } from "next-intl";
 
 interface IProps {
   product: IProduct;
@@ -12,13 +13,10 @@ interface IProps {
 
 const ProductCard: FC<Readonly<IProps>> = (props) => {
   const { product } = props;
-  const router = useRouter();
   const { addItem } = useCartStore();
+  const t = useTranslations('product-card');
 
-  const handleAddToCart = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    
+  const handleAddToCart = () => {    
     addItem({
       id: product.id.toString(),
       name: product.title,
@@ -82,9 +80,9 @@ const ProductCard: FC<Readonly<IProps>> = (props) => {
             <Button 
               color="primary" 
               size="sm"
-              onClick={handleAddToCart}
+              onPress={handleAddToCart}
             >
-              Add to Cart
+              {t('button')}
             </Button>
           </div>
         </CardFooter>

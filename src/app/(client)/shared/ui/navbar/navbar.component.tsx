@@ -5,10 +5,10 @@ import {
   NavbarBrand, 
   NavbarContent, 
   NavbarItem, 
-  Link, 
   Button,
   Badge
 } from '@heroui/react';
+import { Link } from '@/pkg/libraries/locale/navigation';
 import { ShoppingCartIcon } from '@heroicons/react/24/outline';
 import { useTranslations } from 'next-intl';
 import { useCartStore } from '@/app/(client)/shared/store/cart.store';
@@ -24,24 +24,24 @@ const NavbarComponent: React.FC<IProps> = ({ locale }) => {
   return (
     <Navbar maxWidth="xl" className="bg-white shadow-sm">
       <NavbarBrand>
-        <Link href={`/${locale}`} className="font-bold text-inherit">
+        <Link href={`/`} className="font-bold text-black">
           {t('brand')}
         </Link>
       </NavbarBrand>
       
       <NavbarContent className="hidden sm:flex gap-4" justify="center">
         <NavbarItem>
-          <Link href={`/${locale}`} color="foreground">
+          <Link href={`/`} className='text-black'>
             {t('home')}
           </Link>
         </NavbarItem>
         <NavbarItem>
-          <Link href={`/${locale}/products`} color="foreground">
+          <Link href={`/products`} className='text-black'>
             {t('products')}
           </Link>
         </NavbarItem>
         <NavbarItem>
-          <Link href={`/${locale}/about`} color="foreground">
+          <Link href={`/about`} className='text-black'>
             {t('about')}
           </Link>
         </NavbarItem>
@@ -51,7 +51,7 @@ const NavbarComponent: React.FC<IProps> = ({ locale }) => {
         <NavbarItem>
           <Button
             as={Link}
-            href={`/${locale}/cart`}
+            href={`/cart`}
             variant="light"
             className="relative"
             isIconOnly

@@ -4,6 +4,7 @@ import { FC, ReactNode } from "react";
 import { Card, CardBody } from "@heroui/react";
 import { IProduct } from "../../entities/models";
 import { ProductCard } from "../../shared/ui/product-card";
+import { useTranslations } from "next-intl";
 
 interface IProps {
   children?: ReactNode;
@@ -13,16 +14,18 @@ interface IProps {
 const HomeModule: FC<Readonly<IProps>> = (props) => {
   const { children, products } = props;
   
+  const t = useTranslations('home');
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
       <div className="container mx-auto px-4 py-8">
         <Card className="mb-8">
           <CardBody className="text-center py-8">
             <h1 className="text-4xl font-bold text-gray-900 mb-2">
-              Our Products
+              {t('title')}
             </h1>
             <p className="text-gray-600 text-lg">
-              Discover amazing products at great prices
+            {t('welcome')}
             </p>
           </CardBody>
         </Card>
