@@ -9,6 +9,13 @@ declare const messages: {
         "products": "Products",
         "about": "About"
     },
+    "home": {
+        "title": "Home",
+        "welcome": "Welcome to our online store"
+    },
+    "product-card": {
+        "button": "Add to Cart"
+    },
     "footer": {
         "brand": "RLabs Store",
         "description": "Your trusted online store for quality products at great prices.",
@@ -27,6 +34,7 @@ declare const messages: {
     },
     "cart": {
         "title": "Shopping Cart",
+        "description": "Review your items and complete your order",
         "emptyTitle": "Your cart is empty",
         "emptyDescription": "Looks like you haven't added any items to your cart yet.",
         "continueShopping": "Continue Shopping",

@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "dev:docker": "docker compose -f 'src/app/(payload)/docker-compose.yml' up -d && next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint"
@@ -11,15 +12,26 @@
   "dependencies": {
     "@heroicons/react": "^2.2.0",
     "@heroui/react": "^2.8.4",
+    "@payloadcms/db-postgres": "^3.55.1",
+    "@payloadcms/next": "^3.55.1",
+    "@payloadcms/payload-cloud": "^3.55.1",
+    "@payloadcms/plugin-seo": "^3.55.1",
+    "@payloadcms/richtext-lexical": "^3.55.1",
+    "@payloadcms/ui": "^3.55.1",
+    "@t3-oss/env-nextjs": "^0.13.8",
     "@tanstack/react-query": "^5.87.4",
     "framer-motion": "^12.23.12",
+    "ky": "^1.10.0",
     "next": "15.5.3",
     "next-intl": "^4.3.7",
     "next-themes": "^0.4.6",
+    "payload": "^3.55.1",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "react-hook-form": "^7.62.0",
     "rtl-detect": "^1.1.2",
+    "sharp": "^0.34.3",
+    "zod": "^4.1.8",
     "zustand": "^5.0.8"
   },
   "devDependencies": {
