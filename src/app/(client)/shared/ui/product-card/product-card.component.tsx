@@ -26,7 +26,7 @@ const ProductCard: FC<Readonly<IProps>> = (props) => {
   };
 
   return (
-    <Link href={`/products/${product.id}`} className="block h-full">
+    <Link href={`/products/${product.slug}`} className="block h-full" >
       <Card 
         className="h-full hover:scale-105 transition-transform duration-200"
         shadow="sm"
@@ -58,7 +58,7 @@ const ProductCard: FC<Readonly<IProps>> = (props) => {
               <div className="flex items-center">
                 <span className="text-yellow-500">★</span>
                 <span className="text-sm text-gray-600 ml-1">
-                  {product.rating.rate} ({product.rating.count})
+                  {product.rating}
                 </span>
               </div>
             </div>
@@ -74,13 +74,14 @@ const ProductCard: FC<Readonly<IProps>> = (props) => {
               variant="flat" 
               color="secondary"
             >
-              {product.category}
+              {product.category.name}
             </Chip>
             
             <Button 
               color="primary" 
               size="sm"
               onPress={handleAddToCart}
+              isDisabled={!product.isAviable}
             >
               {t('button')}
             </Button>

@@ -1,17 +1,29 @@
 export interface IProduct {
   id: number;
+  slug: string;
   title: string;
+  isAviable: boolean;
   price: number;
   description: string;
-  category: string;
+  category: ICategory;
   image: string;
-  rating: {
-    rate: number;
-    count: number;
-  };
+  rating: number;
 }
 
-export interface IProductListResponse {
-  products: IProduct[];
-  total: number;
+export interface ICategory {
+  id: number;
+  name: string;
+}
+
+export interface IProductsResponse {
+  docs: IProduct[];
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+  limit: number;
+  nextPage: number;
+  page: number;
+  pagingCounter: number;
+  prevPage: number;
+  totalDocs: number;
+  totalPages: number;
 }

@@ -4,24 +4,23 @@ import { ProductModule } from '../../../../modules/product'
 import { productService } from '../../../../modules/product/product.service'
 
 interface IProps {
-  params: Promise<{ id: string }>
+  params: Promise<{ slug: string }>
 }
 
-export const revalidate = 10
+export const revalidate = 60
 
-const ids = [1, 2, 3, 4, 5]
+const slugs = ['test-1', 'test-2']
 
 export async function generateStaticParams() {
-  return ids.map((id) => ({
-    id: id.toString(),
+  return slugs.map((slug) => ({
+    slug: slug,
   }))
 }
 
 const Page: FC<Readonly<IProps>> = async (props) => {
-  const { id } = await props.params
+  const { slug } = await props.params
 
-  const product = await productService().getProductById(id)
-  console.log(product)
+  const product = await productService().getProductBySlug(slug)
   if (!product) {
     return notFound()
   }

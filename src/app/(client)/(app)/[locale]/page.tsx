@@ -27,7 +27,8 @@ const Home: FC<Readonly<IProps>> = async (props) => {
 
   let products: IProduct[] = [];
   try {
-    products = await ProductsApi.getAllProducts();
+    const productsResponse = await ProductsApi.getAllProducts();
+    products = productsResponse.docs;
     shuffleArray(products);
   } catch (error) {
     console.error('Failed to fetch products:', error);

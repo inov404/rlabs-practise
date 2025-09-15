@@ -1,11 +1,11 @@
 import { envClient } from '@/config/env/env.client';
-import { IProduct } from '../../models';
+import { IProductsResponse } from '../../models';
 
 export class ProductsApi {
   private static async fetchFromApi<T>(endpoint: string): Promise<T> {
     try {
-      const response = await fetch(`${envClient.NEXT_PUBLIC_STORE_API_URL}${endpoint}`, {
-        next: { revalidate: 10 },
+      const response = await fetch(`${envClient.NEXT_PUBLIC_CLIENT_API_URL}${endpoint}`, {
+        next: { revalidate: 60 },
       });
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
@@ -20,11 +20,11 @@ export class ProductsApi {
     }
   }
 
-  static async getAllProducts(): Promise<IProduct[]> {
-    return this.fetchFromApi<IProduct[]>('/products');
+  static async getAllProducts(): Promise<IProductsResponse> {
+    return this.fetchFromApi<IProductsResponse>('/products?depth=2');
   }
 
-  static async getProductById(id: number): Promise<IProduct> {
-    return this.fetchFromApi<IProduct>(`/products/${id}`);
+  static async getProductBySlug(slug: string): Promise<IProductsResponse> {
+    return this.fetchFromApi<IProductsResponse>(`/products?where[slug][equals]=${slug}&depth=2`);
   }
 }

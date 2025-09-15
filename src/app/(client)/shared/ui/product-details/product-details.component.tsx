@@ -14,6 +14,7 @@ import {
   Progress
 } from "@heroui/react";
 import { IProduct } from "../../../entities/models";
+import { useCartStore } from "../../store";
 
 interface IProductDetailsProps {
   product: IProduct;
@@ -21,6 +22,16 @@ interface IProductDetailsProps {
 
 const ProductDetails: FC<Readonly<IProductDetailsProps>> = (props) => {
   const { product } = props;
+  const { addItem } = useCartStore();
+
+  const handleAddToCart = () => {    
+    addItem({
+      id: product.id.toString(),
+      name: product.title,
+      price: product.price,
+      image: product.image
+    });
+  };
 
   const renderStars = (rating: number) => {
     const stars = [];
@@ -94,17 +105,11 @@ const ProductDetails: FC<Readonly<IProductDetailsProps>> = (props) => {
                     variant="flat"
                     size="sm"
                   >
-                    {product.category}
+                    {product.category.name}
                   </Chip>
-                  <Badge 
-                    content="New" 
-                    color="success"
-                    size="sm"
-                  >
-                    <Chip color="primary" variant="flat" size="sm">
-                      In Stock
+                    <Chip color={product.isAviable ? 'primary' : 'danger'} variant="flat" size="sm">
+                      {product.isAviable ? 'In Stock' : 'Out of Stock'}
                     </Chip>
-                  </Badge>
                 </div>
               </div>
             </CardHeader>
@@ -129,17 +134,14 @@ const ProductDetails: FC<Readonly<IProductDetailsProps>> = (props) => {
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
                   <div className="flex items-center">
-                    {renderStars(product.rating.rate)}
+                    {renderStars(product.rating)}
                   </div>
                   <span className="text-lg font-semibold text-gray-700">
-                    {product.rating.rate}
-                  </span>
-                  <span className="text-sm text-gray-500">
-                    ({product.rating.count} reviews)
+                    {product.rating}
                   </span>
                 </div>
                 <Progress 
-                  value={product.rating.rate * 20} 
+                  value={product.rating * 20} 
                   color="warning"
                   size="sm"
                   className="max-w-32"
@@ -179,9 +181,8 @@ const ProductDetails: FC<Readonly<IProductDetailsProps>> = (props) => {
                   color="primary" 
                   size="lg"
                   className="flex-1"
-                  onPress={() => {
-                    // Handle add to cart logic here
-                  }}
+                  onPress={handleAddToCart}
+                  isDisabled={!product.isAviable}
                 >
                   Add to Cart
                 </Button>
@@ -233,7 +234,7 @@ const ProductDetails: FC<Readonly<IProductDetailsProps>> = (props) => {
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
                   <span className="font-semibold text-gray-700">Category:</span>
-                  <p className="text-gray-600 capitalize">{product.category}</p>
+                  <p className="text-gray-600 capitalize">{product.category.name}</p>
                 </div>
                 <div>
                   <span className="font-semibold text-gray-700">Product ID:</span>
@@ -241,7 +242,7 @@ const ProductDetails: FC<Readonly<IProductDetailsProps>> = (props) => {
                 </div>
                 <div>
                   <span className="font-semibold text-gray-700">Rating:</span>
-                  <p className="text-gray-600">{product.rating.rate}/5 ({product.rating.count} reviews)</p>
+                  <p className="text-gray-600">{product.rating}/5</p>
                 </div>
                 <div>
                   <span className="font-semibold text-gray-700">Price:</span>

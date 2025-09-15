@@ -1,1 +1,0 @@
-export { versionField } from './version'
